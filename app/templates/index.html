@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stackly — Your Workspace</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <span class="brand-name">Stackly</span>
+    </div>
+    <nav class="nav">
+      <a class="nav-item active" href="#dashboard" data-view="dashboard"><span class="dot"></span>Dashboard</a>
+      <a class="nav-item" href="#boards" data-view="boards"><span class="dot"></span>My Boards</a>
+      <a class="nav-item" href="#calendar" data-view="calendar"><span class="dot"></span>Calendar</a>
+      <a class="nav-item" href="#reports" data-view="reports"><span class="dot"></span>Reports</a>
+      <a class="nav-item" href="#team" data-view="team"><span class="dot"></span>Team</a>
+    </nav>
+    <div class="nav-footer">
+      <a class="nav-item" href="#settings" data-view="settings"><span class="dot"></span>Settings</a>
+      <a class="nav-item" href="#help" data-view="help"><span class="dot"></span>Help &amp; Support</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="viewTitle">Good afternoon, Alex</h1>
+        <p class="muted" id="viewSub">Here's what's happening across your workspace today.</p>
+      </div>
+      <div class="topbar-actions">
+        <input class="search" type="text" placeholder="Search tasks, boards, people…" />
+        <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+          <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+        </button>
+        <div class="avatar">A</div>
+      </div>
+    </header>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="view" data-view="dashboard">
+      <div class="stats">
+        <div class="card stat"><span class="muted">Open tasks</span><strong>24</strong><span class="trend up">+3 this week</span></div>
+        <div class="card stat"><span class="muted">Due today</span><strong>6</strong><span class="trend">On track</span></div>
+        <div class="card stat"><span class="muted">Completed</span><strong>142</strong><span class="trend up">92% rate</span></div>
+        <div class="card stat"><span class="muted">Team members</span><strong>8</strong><span class="trend">2 online</span></div>
+      </div>
+
+      <div class="columns">
+        <section class="card boards">
+          <div class="card-head">
+            <h2>My Boards</h2>
+            <button class="btn ghost" data-goto="boards">Open boards</button>
+          </div>
+          <ul class="board-list">
+            <li><span class="board-icon todo"></span>Today <span class="pill">6</span></li>
+            <li><span class="board-icon prog"></span>In Progress <span class="pill">11</span></li>
+            <li><span class="board-icon back"></span>Backlog <span class="pill">7</span></li>
+            <li><span class="board-icon done"></span>Done <span class="pill">142</span></li>
+          </ul>
+        </section>
+
+        <!-- Portable workspace: the restore feature is the attack surface -->
+        <section class="card sync">
+          <div class="card-head">
+            <h2>Portable Workspace</h2>
+            <span class="badge">Beta</span>
+          </div>
+          <p class="muted small">
+            Moving to another device? Export your workspace to a portable token,
+            then paste it below to restore your layout, theme and boards exactly
+            where you left off.
+          </p>
+          <div class="sync-row">
+            <button id="exportBtn" class="btn">Export current workspace</button>
+          </div>
+          <textarea id="tokenBox" class="token" rows="4"
+            placeholder="Paste a workspace token here to restore it…"></textarea>
+          <div class="sync-row">
+            <button id="restoreBtn" class="btn primary">Restore workspace</button>
+            <span id="status" class="status"></span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ MY BOARDS ============ -->
+    <section class="view hidden" data-view="boards">
+      <div class="view-actions">
+        <span class="muted small">Drag cards between columns · click text to edit · hover a card to delete</span>
+        <button class="btn ghost" data-reset="boards">Reset board</button>
+      </div>
+      <div class="kanban" id="kanban"></div>
+    </section>
+
+    <!-- ============ CALENDAR ============ -->
+    <section class="view hidden" data-view="calendar">
+      <div class="view-actions">
+        <span class="muted small">Click any day to add or edit an event</span>
+        <button class="btn ghost" data-reset="events">Reset events</button>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2 id="calMonth">December 2026</h2>
+          <div class="sync-row" style="margin:0">
+            <button class="btn ghost" id="calPrev">‹</button>
+            <button class="btn ghost" id="calToday">Today</button>
+            <button class="btn ghost" id="calNext">›</button>
+          </div>
+        </div>
+        <div class="cal-grid cal-head">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div class="cal-grid" id="calDays"></div>
+      </div>
+    </section>
+
+    <!-- ============ REPORTS ============ -->
+    <section class="view hidden" data-view="reports">
+      <div class="stats">
+        <div class="card stat"><span class="muted">Throughput</span><strong>38</strong><span class="trend up">tasks / week</span></div>
+        <div class="card stat"><span class="muted">Avg. cycle time</span><strong>2.4d</strong><span class="trend up">−0.3d</span></div>
+        <div class="card stat"><span class="muted">On-time rate</span><strong>92%</strong><span class="trend up">+4%</span></div>
+        <div class="card stat"><span class="muted">Overdue</span><strong>3</strong><span class="trend">−2</span></div>
+      </div>
+      <div class="columns">
+        <section class="card">
+          <div class="card-head"><h2>Tasks completed per week</h2></div>
+          <div class="bars" id="bars"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Work by type</h2></div>
+          <ul class="legend">
+            <li><span class="lg eng"></span>Engineering <b>46%</b></li>
+            <li><span class="lg design"></span>Design <b>27%</b></li>
+            <li><span class="lg ops"></span>Operations <b>18%</b></li>
+            <li><span class="lg misc"></span>Other <b>9%</b></li>
+          </ul>
+          <div class="stackbar">
+            <span class="eng" style="width:46%"></span><span class="design" style="width:27%"></span><span class="ops" style="width:18%"></span><span class="misc" style="width:9%"></span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section class="view hidden" data-view="team">
+      <div class="view-actions">
+        <span class="muted small">Click a name or role to edit · click status to toggle · hover to remove</span>
+        <button class="btn ghost" data-reset="team">Reset team</button>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Team members</h2><button class="btn ghost" id="inviteBtn">+ Invite</button></div>
+        <ul class="people" id="people"></ul>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="view hidden" data-view="settings">
+      <div class="columns">
+        <section class="card">
+          <div class="card-head"><h2>Profile</h2></div>
+          <label class="fld"><span>Display name</span><input type="text" value="Alex Morgan" /></label>
+          <label class="fld"><span>Email</span><input type="email" value="alex@stackly.app" /></label>
+          <label class="fld"><span>Default board</span>
+            <select><option>Today</option><option>In Progress</option><option>Backlog</option></select>
+          </label>
+          <div class="sync-row"><button class="btn primary">Save changes</button></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Appearance</h2></div>
+          <div class="fld-row">
+            <div><strong>Theme</strong><p class="muted small">Switch between light and dark.</p></div>
+            <button id="themeToggle2" class="btn">Toggle theme</button>
+          </div>
+          <div class="fld-row">
+            <div><strong>Portable workspace</strong><p class="muted small">Export or restore your workspace token.</p></div>
+            <button class="btn" data-goto="dashboard">Open</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ HELP ============ -->
+    <section class="view hidden" data-view="help">
+      <div class="card">
+        <div class="card-head"><h2>Help &amp; Support</h2></div>
+        <div class="faq"><h3>How do I move my workspace to another device?</h3><p class="muted">Open the dashboard, export your workspace to a token, then paste that token into Restore on the other device.</p></div>
+        <div class="faq"><h3>Where is my data stored?</h3><p class="muted">Board data stays in your workspace. Portable tokens are a point-in-time snapshot you control.</p></div>
+        <div class="faq"><h3>Contact</h3><p class="muted">support@stackly.app · Mon–Fri, 9am–6pm.</p></div>
+      </div>
+    </section>
+
+    <footer class="foot muted small">
+      Stackly v{{ version }} · © 2026 Stackly Inc. · All systems operational
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+services:
+  pickle-bomb:
+    build: .
+    image: cmc/pickle-bomb-lab:latest
+    container_name: pickle-bomb-lab
+    ports:
+      - "5000:5000"
+    environment:
+      # Change this per cohort / per event. RCE is required to read it.
+      - FLAG=CMC{p1ckl3_r3duc3_0pc0d3_bl4ckl1st_byp4ss}
+    # No outbound network is needed for the core challenge (flag is an env
+    # var). If you want players to practise a reverse shell back to their own
+    # box, keep the default bridge; for a fully air-gapped run use the
+    # internal network below instead.
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 128
+
+# For a strictly air-gapped classroom (no reverse shell, flag-read only),
+# uncomment and attach the service to this internal network:
+#
+# networks:
+#   isolated:
+#     internal: true
